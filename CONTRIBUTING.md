@@ -7,10 +7,12 @@ where its source is.
 ## 1. Make a key
 
 ```sh
-minisign -G -p mykey.pub -s mykey.key
+minisign -G -E -p mykey.pub -s mykey.key
 ```
 
-Keep `mykey.key` and its password safe. Every future version must be signed
+`-E` makes an Ed25519 key: minisign 2.x defaults to SLH-DSA, which the
+registry does not accept yet (the public key must start with `RW`). Keep
+`mykey.key` and its password safe. Every future version must be signed
 by the same key: protunel pins it on first install and refuses an update
 signed by another.
 

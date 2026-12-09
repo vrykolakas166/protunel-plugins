@@ -65,14 +65,15 @@ with `index.json.minisig` beside it.
 
 ## Maintainers: keys
 
-Two keys, both minisign:
+Two keys, both minisign with Ed25519 (`-E`). minisign 2.x makes SLH-DSA keys
+by default, which minisign 0.x on CI and protunel cannot check yet.
 
 - **Registry key** signs `index.json`. Generate it without a password (CI
   signs unattended), keep the secret key offline, and store it as the
   repository secret `REGISTRY_MINISIGN_KEY` (the full key file content):
 
   ```sh
-  minisign -G -W -p keys/registry.pub -s registry.key
+  minisign -G -E -W -p keys/registry.pub -s registry.key
   ```
 
   Commit `keys/registry.pub`; protunel compiles in its key line. Rotating it
@@ -82,7 +83,7 @@ Two keys, both minisign:
   a password, off CI:
 
   ```sh
-  minisign -G -p keys/official-publisher.pub -s official-publisher.key
+  minisign -G -E -p keys/official-publisher.pub -s official-publisher.key
   ```
 
 The `publish` job runs in the `registry` environment: add required reviewers
