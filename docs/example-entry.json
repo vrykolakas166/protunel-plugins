@@ -1,0 +1,30 @@
+{
+  "id": "example-vpn",
+  "name": "Example VPN",
+  "description": "Connects to Example VPN gateways without a system client.",
+  "publisher": { "name": "Example Org", "url": "https://example.org" },
+  "homepage": "https://github.com/example/protunel-example-vpn",
+  "license": "MPL-2.0",
+  "badge": "verified",
+  "publisherKey": "RWQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+  "versions": [
+    {
+      "version": "1.0.0",
+      "protocol": { "min": 1, "max": 1 },
+      "minProtunel": "0.13.0",
+      "releaseNotes": "First release.",
+      "packages": {
+        "linux-x86_64": {
+          "url": "https://github.com/example/protunel-example-vpn/releases/download/v1.0.0/example-vpn-1.0.0-linux-x86_64.ptplugin",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "size": 1048576
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/example/protunel-example-vpn/releases/download/v1.0.0/example-vpn-1.0.0-windows-x86_64.ptplugin",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "size": 1048576
+        }
+      }
+    }
+  ]
+}

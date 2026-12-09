@@ -1,0 +1,39 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install minisign
+        run: sudo apt-get update && sudo apt-get install -y minisign
+
+      - name: Validate entries
+        run: python3 scripts/registry.py validate
+
+      - name: Verify changed packages
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only --diff-filter=AM "origin/$BASE_REF...HEAD" -- 'plugins/*.json')
+          if [ -z "$changed" ]; then
+            echo "No plugin entry changed."
+            exit 0
+          fi
+          python3 scripts/registry.py verify $changed
+
+      - name: Conformance
+        if: github.event_name == 'pull_request'
+        run: echo "::notice::protunel-plugin-test is not released yet; a maintainer runs the conformance test by hand."

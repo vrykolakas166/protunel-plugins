@@ -1,0 +1,56 @@
+name: Publish index
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "revoked.json"
+      - "scripts/registry.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-index
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    environment: registry
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install minisign
+        run: sudo apt-get update && sudo apt-get install -y minisign
+
+      - name: Build index
+        run: python3 scripts/registry.py build index.json
+
+      - name: Sign index
+        env:
+          REGISTRY_MINISIGN_KEY: ${{ secrets.REGISTRY_MINISIGN_KEY }}
+        run: |
+          if [ -z "$REGISTRY_MINISIGN_KEY" ]; then
+            echo "::error::secret REGISTRY_MINISIGN_KEY is not set"
+            exit 1
+          fi
+          umask 077
+          key="$RUNNER_TEMP/registry.key"
+          printf '%s\n' "$REGISTRY_MINISIGN_KEY" > "$key"
+          stamp=$(python3 -c "import json; print(json.load(open('index.json'))['generatedAt'])")
+          minisign -S -s "$key" -m index.json -t "protunel-plugins index $stamp"
+          rm -f "$key"
+          minisign -V -m index.json -p keys/registry.pub
+
+      - name: Upload to the index release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view index >/dev/null 2>&1; then
+            gh release create index --title "Plugin index" --latest=false \
+              --notes "Signed plugin index read by protunel. Rebuilt by CI on every merge; do not edit by hand."
+          fi
+          gh release upload index index.json.minisig index.json --clobber
