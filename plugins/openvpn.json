@@ -1,0 +1,94 @@
+{
+  "id": "openvpn",
+  "name": "OpenVPN",
+  "description": "Connects with an OpenVPN profile (.ovpn) inside protunel: no system client, no admin rights, several VPNs at once.",
+  "publisher": {
+    "name": "protunel",
+    "url": "https://github.com/vrykolakas166/protunel"
+  },
+  "homepage": "https://github.com/vrykolakas166/protunel/tree/master/plugins/openvpn",
+  "license": "MPL-2.0",
+  "badge": "official",
+  "publisherKey": "RWQtW98Li+QZ1qv5KGic6agi0P0WCCpEW1I7//QXNF4YJ+H9X37DD+cl",
+  "versions": [
+    {
+      "version": "0.2.0",
+      "protocol": {
+        "min": 1,
+        "max": 1
+      },
+      "minProtunel": "0.13.0",
+      "releaseNotes": "First public release: Linux and Windows, no OS network adapter or admin rights.",
+      "packages": {
+        "linux-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/openvpn-v0.2.0/openvpn-0.2.0-linux-x86_64.ptplugin",
+          "sha256": "edc7382f0b427518664c40d1fca4239f1ab065fe136f05c4ddd49de913d611da",
+          "size": 3736816
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/openvpn-v0.2.0/openvpn-0.2.0-windows-x86_64.ptplugin",
+          "sha256": "d84f3288f1e8ca1b24f94872027b432339830c325e62dddf8ab27a18fb0c54d0",
+          "size": 2870059
+        }
+      },
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "openvpn",
+        "name": "OpenVPN",
+        "version": "0.2.0",
+        "description": "Userspace OpenVPN 3 client plugin for protunel",
+        "author": "protunel contributors",
+        "license": "MPL-2.0",
+        "homepage": "https://github.com/vrykolakas166/protunel",
+        "protocol": {
+          "min": 1,
+          "max": 1
+        },
+        "executables": {
+          "linux-x86_64": "bin/protunel-vpn-openvpn",
+          "windows-x86_64": "bin/protunel-vpn-openvpn.exe"
+        },
+        "parser": {
+          "linux-x86_64": "bin/protunel-ovpn-parse",
+          "windows-x86_64": "bin/protunel-ovpn-parse.exe"
+        },
+        "features": [
+          "ipv6",
+          "session-token",
+          "parse"
+        ],
+        "import": {
+          "extensions": [
+            ".ovpn",
+            ".conf"
+          ],
+          "label": "OpenVPN profile (.ovpn, .conf)"
+        },
+        "configFields": [
+          {
+            "name": "username",
+            "target": "config",
+            "kind": "text",
+            "label": "Username",
+            "required": false,
+            "placeholder": "alice"
+          },
+          {
+            "name": "password",
+            "target": "secrets",
+            "kind": "password",
+            "label": "Password",
+            "required": false
+          },
+          {
+            "name": "keyPassphrase",
+            "target": "secrets",
+            "kind": "password",
+            "label": "Private Key Passphrase",
+            "required": false
+          }
+        ]
+      }
+    }
+  ]
+}
