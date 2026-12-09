@@ -40,8 +40,13 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the entry format.
 
 ## What protunel checks
 
-- The index signature, against the key compiled into the app, and that
-  `generatedAt` is not older than the last index it accepted.
+- The index signature, against the key compiled into the app; that
+  `generatedAt` is not older than the last index it accepted; and that the
+  index is not past `expires` (45 days; `publish.yml` re-signs weekly, so an
+  old copy served by a mirror cannot hide a revocation for long).
+- After download, the package's `plugin.json` equals the version's
+  `manifest` in the index: what the app showed before the install (name,
+  kind, file types, form fields) is what it installs.
 - Each download's size and SHA-256 against the index.
 - The package's `SHA256SUMS.minisig` against the entry's `publisherKey`,
   pinned per plugin id on first install: an update signed by another key is
@@ -58,6 +63,7 @@ with `index.json.minisig` beside it.
 {
   "format": 1,
   "generatedAt": "2026-12-09T10:00:00Z",
+  "expires": "2027-01-23T10:00:00Z",
   "plugins": [ "...entries as in plugins/*.json..." ],
   "revoked": [ { "id": "openvpn", "version": "1.0.1", "reason": "..." } ]
 }

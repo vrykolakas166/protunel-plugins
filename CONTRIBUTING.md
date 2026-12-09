@@ -46,6 +46,7 @@ Copy `docs/example-entry.json` to `plugins/<id>.json`.
 | `versions[].protocol` | `{min, max}`, equal to `plugin.json` |
 | `versions[].minProtunel` | Oldest protunel version that works |
 | `versions[].packages` | Per platform (`linux-x86_64`, `linux-aarch64`, `windows-x86_64`, `windows-aarch64`): `{url, sha256, size}` |
+| `versions[].manifest` | The package's `plugin.json`, copied unchanged (the same for every platform). protunel shows the plugin from it before installing, and refuses a package whose `plugin.json` differs |
 
 Check it locally:
 

@@ -23,7 +23,7 @@ import sys
 import tempfile
 import urllib.request
 import zipfile
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,6 +32,10 @@ REVOKED = ROOT / "revoked.json"
 OFFICIAL_KEY = ROOT / "keys" / "official-publisher.pub"
 
 INDEX_FORMAT = 1
+# The app refuses an index past `expires` (a stale copy could hide a
+# revocation); publish.yml re-signs weekly, far inside this window.
+EXPIRES_DAYS = 45
+MAX_MANIFEST = 64 * 1024
 PLATFORMS = ("linux-x86_64", "linux-aarch64", "windows-x86_64", "windows-aarch64")
 BADGES = ("official", "verified")
 MAX_PACKAGE = 100 * 1024 * 1024
@@ -134,7 +138,7 @@ def validate_entry(path: Path) -> dict:
     for i, v in enumerate(versions):
         vw = f"{where} versions[{i}]"
         require(isinstance(v, dict), f"{vw}: must be an object")
-        extra = set(v) - {"version", "protocol", "minProtunel", "releaseNotes", "packages"}
+        extra = set(v) - {"version", "protocol", "minProtunel", "releaseNotes", "packages", "manifest"}
         require(not extra, f"{vw}: unknown fields {sorted(extra)}")
         ver = v.get("version")
         require(isinstance(ver, str) and SEMVER_RE.match(ver), f"{vw}: 'version' must be SemVer")
@@ -160,7 +164,27 @@ def validate_entry(path: Path) -> dict:
                     f"{pw}: 'sha256' must be 64 lowercase hex digits")
             require(isinstance(pkg["size"], int) and 0 < pkg["size"] <= MAX_PACKAGE,
                     f"{pw}: 'size' must be 1..{MAX_PACKAGE}")
+        check_listed_manifest(v.get("manifest"), entry, v, vw)
     return entry
+
+
+def check_listed_manifest(m, entry: dict, v: dict, vw: str):
+    """The version's plugin.json, copied into the entry so the app can show
+    the plugin (kind, file types, form) before installing it. `verify` checks
+    it equals the package's plugin.json; this checks it agrees with the entry."""
+    require(isinstance(m, dict), f"{vw}: 'manifest' must be the version's plugin.json")
+    require(len(json.dumps(m, separators=(",", ":"))) <= MAX_MANIFEST,
+            f"{vw}: 'manifest' is larger than {MAX_MANIFEST} bytes")
+    require(m.get("id") == entry["id"], f"{vw}: manifest id differs from the entry")
+    require(m.get("version") == v["version"], f"{vw}: manifest version differs")
+    require(m.get("protocol") == v["protocol"], f"{vw}: manifest protocol differs")
+    check_string(m, "name", f"{vw} manifest", 80)
+    kind = m.get("kind", "vpn")
+    require(isinstance(kind, str) and ID_RE.match(kind), f"{vw}: manifest 'kind' must match {ID_RE.pattern}")
+    exes = m.get("executables")
+    require(isinstance(exes, dict), f"{vw}: manifest has no 'executables'")
+    for plat in v["packages"]:
+        require(isinstance(exes.get(plat), str), f"{vw}: manifest has no executable for {plat}")
 
 
 def validate_revoked(ids: dict[str, set[str]]) -> list:
@@ -252,6 +276,8 @@ def check_package(path: Path, entry: dict, version: dict, platform: str):
             require(sha256_file(root / name) == digest, f"{name}: hash differs from {SUMS}")
 
         manifest = load_json(root / "plugin.json")
+        require(manifest == version["manifest"],
+                "plugin.json differs from the entry's 'manifest' (copy it from the package exactly)")
         require(manifest.get("id") == entry["id"], "plugin.json id differs from the entry")
         require(manifest.get("version") == version["version"], "plugin.json version differs from the entry")
         require(manifest.get("protocol") == version["protocol"], "plugin.json protocol differs from the entry")
@@ -282,9 +308,11 @@ def cmd_verify(files: list[str]):
 def cmd_build(out: str):
     entries = cmd_validate([])
     revoked = validate_revoked({e["id"]: {v["version"] for v in e["versions"]} for e in entries})
+    now = datetime.now(timezone.utc).replace(microsecond=0)
     index = {
         "format": INDEX_FORMAT,
-        "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "expires": (now + timedelta(days=EXPIRES_DAYS)).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "plugins": entries,
         "revoked": revoked,
     }
