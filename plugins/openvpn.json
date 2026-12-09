@@ -1,0 +1,25 @@
+{
+  "id": "openvpn",
+  "name": "OpenVPN",
+  "description": "Connects with an OpenVPN profile (.ovpn) inside protunel: no system client, no admin rights, several VPNs at once.",
+  "publisher": { "name": "protunel", "url": "https://github.com/vrykolakas166/protunel" },
+  "homepage": "https://github.com/vrykolakas166/protunel/tree/master/plugins/openvpn",
+  "license": "MPL-2.0",
+  "badge": "official",
+  "publisherKey": "RWQtW98Li+QZ1qv5KGic6agi0P0WCCpEW1I7//QXNF4YJ+H9X37DD+cl",
+  "versions": [
+    {
+      "version": "0.1.0",
+      "protocol": { "min": 1, "max": 1 },
+      "minProtunel": "0.13.0",
+      "releaseNotes": "First release. Linux x86_64 only.",
+      "packages": {
+        "linux-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/openvpn-v0.1.0/openvpn-0.1.0-linux-x86_64.ptplugin",
+          "sha256": "821a78f5d2481ba9f67ce0c8b860fd4de5a22e2b5fad581807b3d5d4823d4aec",
+          "size": 1601303
+        }
+      }
+    }
+  ]
+}
