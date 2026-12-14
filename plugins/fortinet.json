@@ -1,0 +1,100 @@
+{
+  "id": "fortinet",
+  "name": "FortiGate SSL VPN",
+  "description": "Connects to a FortiGate SSL VPN gateway with your account inside protunel: no FortiClient, no admin rights, several VPNs at once.",
+  "publisher": {
+    "name": "protunel",
+    "url": "https://github.com/vrykolakas166/protunel"
+  },
+  "homepage": "https://github.com/vrykolakas166/protunel/tree/master/plugins/fortinet",
+  "license": "MPL-2.0",
+  "badge": "official",
+  "publisherKey": "RWQtW98Li+QZ1qv5KGic6agi0P0WCCpEW1I7//QXNF4YJ+H9X37DD+cl",
+  "versions": [
+    {
+      "version": "0.3.0",
+      "minProtunel": "0.14.0",
+      "protocol": {
+        "min": 1,
+        "max": 1
+      },
+      "releaseNotes": "FortiGate SSL VPN plugin 0.3.0: gateway, port and account; server certificate pinned on first use. Linux and Windows.",
+      "packages": {
+        "linux-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/fortinet-v0.3.0/fortinet-0.3.0-linux-x86_64.ptplugin",
+          "sha256": "6d3a9ebd69e1bc300b071ba49c4a8cdf20e597a6b600c176b1e3b3023e6809e8",
+          "size": 15813455
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/fortinet-v0.3.0/fortinet-0.3.0-windows-x86_64.ptplugin",
+          "sha256": "0732c27bfdcd5c73adbdeac9de04300cb74296aac9c6aa56380b145020b397c4",
+          "size": 8132979
+        }
+      },
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "fortinet",
+        "name": "FortiGate SSL VPN",
+        "version": "0.3.0",
+        "description": "Userspace FortiGate SSL VPN plugin for protunel",
+        "author": "protunel contributors",
+        "license": "MPL-2.0",
+        "homepage": "https://github.com/vrykolakas166/protunel",
+        "protocol": {
+          "min": 1,
+          "max": 1
+        },
+        "executables": {
+          "linux-x86_64": "bin/protunel-vpn-fortinet",
+          "windows-x86_64": "bin/protunel-vpn-fortinet.exe"
+        },
+        "features": [],
+        "configFields": [
+          {
+            "name": "gateway",
+            "target": "config",
+            "kind": "text",
+            "label": "Gateway",
+            "required": true,
+            "scope": "shared",
+            "placeholder": "vpn.example.com"
+          },
+          {
+            "name": "port",
+            "target": "config",
+            "kind": "text",
+            "label": "Port",
+            "required": false,
+            "scope": "shared",
+            "placeholder": "443"
+          },
+          {
+            "name": "username",
+            "target": "config",
+            "kind": "text",
+            "label": "Username",
+            "required": true,
+            "scope": "personal"
+          },
+          {
+            "name": "password",
+            "target": "secrets",
+            "kind": "password",
+            "label": "Password",
+            "required": false,
+            "scope": "personal"
+          },
+          {
+            "name": "serverCert",
+            "target": "config",
+            "kind": "text",
+            "label": "Server certificate pin",
+            "required": false,
+            "scope": "shared",
+            "placeholder": "pin-sha256:..."
+          }
+        ]
+      }
+    }
+  ]
+}
