@@ -95,6 +95,91 @@
           }
         ]
       }
+    },
+    {
+      "version": "0.3.1",
+      "minProtunel": "0.14.0",
+      "protocol": {
+        "min": 1,
+        "max": 1
+      },
+      "releaseNotes": "FortiGate SSL VPN plugin 0.3.1: reports an unusable configuration with the protocol's standard error code. Linux and Windows.",
+      "packages": {
+        "linux-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/fortinet-v0.3.1/fortinet-0.3.1-linux-x86_64.ptplugin",
+          "sha256": "7375002f0637dbb92b99d333b12c19170130aab06e0cf4f98d5846a626d63e52",
+          "size": 15813460
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/fortinet-v0.3.1/fortinet-0.3.1-windows-x86_64.ptplugin",
+          "sha256": "81114296133297cc13e12d8c6d21dd8f16bdde00a51163aaacd5633c5cbc5577",
+          "size": 8132254
+        }
+      },
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "fortinet",
+        "name": "FortiGate SSL VPN",
+        "version": "0.3.1",
+        "description": "Userspace FortiGate SSL VPN plugin for protunel",
+        "author": "protunel contributors",
+        "license": "MPL-2.0",
+        "homepage": "https://github.com/vrykolakas166/protunel",
+        "protocol": {
+          "min": 1,
+          "max": 1
+        },
+        "executables": {
+          "linux-x86_64": "bin/protunel-vpn-fortinet",
+          "windows-x86_64": "bin/protunel-vpn-fortinet.exe"
+        },
+        "features": [],
+        "configFields": [
+          {
+            "name": "gateway",
+            "target": "config",
+            "kind": "text",
+            "label": "Gateway",
+            "required": true,
+            "scope": "shared",
+            "placeholder": "vpn.example.com"
+          },
+          {
+            "name": "port",
+            "target": "config",
+            "kind": "text",
+            "label": "Port",
+            "required": false,
+            "scope": "shared",
+            "placeholder": "443"
+          },
+          {
+            "name": "username",
+            "target": "config",
+            "kind": "text",
+            "label": "Username",
+            "required": true,
+            "scope": "personal"
+          },
+          {
+            "name": "password",
+            "target": "secrets",
+            "kind": "password",
+            "label": "Password",
+            "required": false,
+            "scope": "personal"
+          },
+          {
+            "name": "serverCert",
+            "target": "config",
+            "kind": "text",
+            "label": "Server certificate pin",
+            "required": false,
+            "scope": "shared",
+            "placeholder": "pin-sha256:..."
+          }
+        ]
+      }
     }
   ]
 }
