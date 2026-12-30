@@ -89,6 +89,85 @@
           }
         ]
       }
+    },
+    {
+      "version": "0.2.1",
+      "protocol": {
+        "min": 1,
+        "max": 1
+      },
+      "minProtunel": "0.13.0",
+      "releaseNotes": "Fixes a crash under heavy traffic, such as large or parallel downloads. Linux and Windows.",
+      "packages": {
+        "linux-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/openvpn-v0.2.1/openvpn-0.2.1-linux-x86_64.ptplugin",
+          "sha256": "c014a6ddab3ecd6892fbe9fe76571c95e74271c898c06d67817734c9c26d6f8e",
+          "size": 3739270
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/vrykolakas166/protunel/releases/download/openvpn-v0.2.1/openvpn-0.2.1-windows-x86_64.ptplugin",
+          "sha256": "670025103d7b60d1f2972d1d161362933f9ef800e361b1a2a03da2bdd159353f",
+          "size": 2847998
+        }
+      },
+      "manifest": {
+        "manifestVersion": 1,
+        "id": "openvpn",
+        "name": "OpenVPN",
+        "version": "0.2.1",
+        "description": "Userspace OpenVPN 3 client plugin for protunel",
+        "author": "protunel contributors",
+        "license": "MPL-2.0",
+        "homepage": "https://github.com/vrykolakas166/protunel",
+        "protocol": {
+          "min": 1,
+          "max": 1
+        },
+        "executables": {
+          "linux-x86_64": "bin/protunel-vpn-openvpn",
+          "windows-x86_64": "bin/protunel-vpn-openvpn.exe"
+        },
+        "parser": {
+          "linux-x86_64": "bin/protunel-ovpn-parse",
+          "windows-x86_64": "bin/protunel-ovpn-parse.exe"
+        },
+        "features": [
+          "ipv6",
+          "session-token",
+          "parse"
+        ],
+        "import": {
+          "extensions": [
+            ".ovpn",
+            ".conf"
+          ],
+          "label": "OpenVPN profile (.ovpn, .conf)"
+        },
+        "configFields": [
+          {
+            "name": "username",
+            "target": "config",
+            "kind": "text",
+            "label": "Username",
+            "required": false,
+            "placeholder": "alice"
+          },
+          {
+            "name": "password",
+            "target": "secrets",
+            "kind": "password",
+            "label": "Password",
+            "required": false
+          },
+          {
+            "name": "keyPassphrase",
+            "target": "secrets",
+            "kind": "password",
+            "label": "Private Key Passphrase",
+            "required": false
+          }
+        ]
+      }
     }
   ]
 }
